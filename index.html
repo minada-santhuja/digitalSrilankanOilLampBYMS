@@ -42,7 +42,7 @@ h3{font-weight:500;font-size:clamp(15px,1.8vw,26px);margin:0;color:#ffd36b}
 <!-- වම් පැත්තේ logo එක: assets/logo.png. වෙන logo එකක් දාන්න ඕන නම් ඒ file එක assets folder එකේ එම නමින්ම replace කරන්න. -->
 <div id="txt"><img id="logo" alt="Connect 2027" src="logo2.png">
 <!-- 👇 පෙන්වන අකුරු මෙතනින් වෙනස් කරන්න: h2 = ප්‍රධාන මාතෘකාව, h3 = සංවිධානයේ නම. -->
-<h2>යෞවන සමාජ පිහිටුවීම හා ප්‍රතිසංවිධානය 2027</h2><h3>ගම්පහ ප්‍රාදේශීය යෞවන සමාජ සම්මේලනය</h3></div>
+<h2>ප්‍රාදේශීය ප්‍රථමාධාර පුහුණුකරුවන් පුහුණුකීරීමේ වැඩසටහන </h2><h3>සෞඛ්‍ය අමාත්‍යංශය <br> ජාතික තරුණ සේවා සභාව <br> United Nations Children's Fund <br> ගම්පහ ප්‍රාදේශීය යෞවන සමාජ සම්මේලනය</h3></div>
 <!-- පහන: assets/lamp.png (පහන් රූපය). cb = පිටුපස ඇති පහන් කබල්/ගිනි, cf = ඉදිරියෙන් ඇති ඒවා + මල්. -->
 <div id="stage"><canvas id="cb"></canvas><img id="lamp" src="lamp.png" alt=""><canvas id="cf"></canvas></div>
 <!-- "ඔබන්න" button එක (Space key / tap කළත් ක්‍රියා කරනවා). -->
@@ -70,7 +70,7 @@ addEventListener('resize',fit);fit();
 /* two tiers: 10 + 10 = 20 flames; base tray = flowers */
 /* 🔥 පහන් තට්ටු 2ක්: cy = තට්ටුවේ උස (y), rx/ry = පහන් කබල් තැබූ රවුමේ පළල/උස, n = එක තට්ටුවක පහන් ගණන (10+10 = 20). */
 /* !! n වෙනස් කළොත් පහළ තියෙන 20 (litCount===20, litCount/20) සහ 19 (hit(i) එකේ i===19) ත් ඒ අනුව වෙනස් කරන්න. */
-const rings=[{cy:226,rx:46,ry:8,n:10},{cy:347,rx:46,ry:8,n:10}];
+const rings=[{cy:226,rx:46,ry:8,n:5},{cy:347,rx:46,ry:8,n:5}];
 /* සෑම තට්ටුවකටම: rot = දැන් භ්‍රමණ කෝණය, tg = යා යුතු කෝණය, lit = දැල්වීමේ ප්‍රමාණය, on = දැල්වුණාද? */
 rings.forEach(r=>{r.rot=Math.PI/2;r.tg=r.rot;r.lit=Array(r.n).fill(0);r.on=Array(r.n).fill(false);});
 /* පහන් දැල්වෙන අනුපිළිවෙල: මුලින් උඩ තට්ටුව, ඊළඟට පහළ තට්ටුව. (මෙතන ඇණවුම වෙනස් කළ හැක) */
@@ -132,7 +132,7 @@ function frame(now){
 /* setTimeout(...,350) = ඊළඟ පහන ඔබන්න පෙර ඇති පරතරය (ms). */
  rings.forEach((r,ri)=>{const d=r.tg-r.rot;r.rot+=d*Math.min(1,dt*4.2);
   if(busy&&busy.ri===ri&&!busy.done&&Math.abs(d)<0.02){busy.done=true;r.on[busy.k]=true;litCount++;const p=slotPos(r,busy.k);const[sx,sy]=toScreen(p.x,p.y-12);spawn(sx,sy,46,false);pulses.push({x:sx,y:sy,r:10,l:1});
-   if(litCount===20){finale=1;ftime=0}setTimeout(()=>busy=null,350);}
+   if(litCount===10){finale=1;ftime=0}setTimeout(()=>busy=null,350);}
   r.lit=r.lit.map((v,i)=>r.on[i]?Math.min(1,v+dt*1.6):v);});
 /* පහන් කබල් සහ ගිනිදැල් ඇඳීම (පිටුපස ඒවා පොඩ්ඩක් අඳුරුයි: alpha .8). */
  bc.clearRect(0,0,554,554);ffc.clearRect(0,0,554,554);
@@ -140,10 +140,10 @@ function frame(now){
   c.globalAlpha=p.d<0?.8:1;cup(c,p.x,p.y,s,r.lit[i]>0);if(r.lit[i]>0)flame(c,p.x,p.y-2,s,r.lit[i],t,i*1.7+ri*3);c.globalAlpha=1;}});
  ffc.drawImage(fo,0,0,554,554);
 /* පහන් වැඩි වන තරමට පසුබිමේ තැඹිලි glow එක වැඩි වෙනවා. .35 = උපරිම glow ප්‍රමාණය. */
- $('bgglow').style.background=`radial-gradient(ellipse at ${W>820?62:50}% 60%,rgba(255,140,30,${litCount/20*.35}),transparent 60%),linear-gradient(135deg,#07061a,#1a0b3a 55%,#2a0a3a)`;
+ $('bgglow').style.background=`radial-gradient(ellipse at ${W>820?62:50}% 60%,rgba(255,140,30,${litCount/10*.35}),transparent 60%),linear-gradient(135deg,#07061a,#1a0b3a 55%,#2a0a3a)`;
 /* පසුබිම් bokeh බුබුලු සහ පහන දැල්වෙද්දී පෙනෙන වළලු (pulses) ඇඳීම. */
  fc.clearRect(0,0,W,H);fc.globalCompositeOperation='lighter';
- bok.forEach(b=>{b.y-=b.v*dt;if(b.y<-.1)b.y=1.1;fc.globalAlpha=.07+.05*Math.sin(t+b.p)+litCount/20*.06;fc.fillStyle=b.c;fc.beginPath();fc.arc(b.x*W+Math.sin(t*.3+b.p)*20,b.y*H,b.r,0,TAU);fc.fill();});
+ bok.forEach(b=>{b.y-=b.v*dt;if(b.y<-.1)b.y=1.1;fc.globalAlpha=.07+.05*Math.sin(t+b.p)+litCount/10*.06;fc.fillStyle=b.c;fc.beginPath();fc.arc(b.x*W+Math.sin(t*.3+b.p)*20,b.y*H,b.r,0,TAU);fc.fill();});
  fc.globalAlpha=1;
  pulses=pulses.filter(p=>{p.r+=dt*320;p.l-=dt*1.5;if(p.l<=0)return false;fc.strokeStyle=`rgba(255,${120+p.l*100|0},60,${p.l})`;fc.lineWidth=3;fc.beginPath();fc.arc(p.x,p.y,p.r,0,TAU);fc.stroke();return true});
 /* 🎆 අවසාන fireworks: ftime<8 = තත්පර 8ක් පුරා. Math.random()<dt*5 = තත්පරයට ~5ක්. 70 = එක් පිපිරීමකට පුපුරු ගණන. */
@@ -171,12 +171,12 @@ function reed(t,m,len,v){const o=ac.createOscillator(),f=ac.createBiquadFilter()
  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+len*.8);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(f).connect(g).connect(mg);o.start(t);l.start(t);o.stop(t+len+.05);l.stop(t+len+.05)}
 function bell(t,m,v,len){const b=ac.createOscillator(),g=ac.createGain();b.type='sine';b.frequency.value=NOTE(m);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);b.connect(g).connect(mg);b.start(t);b.stop(t+len+.1)}
 /* සෑම පහනක් දැල්වෙද්දීම ඇසෙන bell ශබ්දය. i===19 (අවසාන පහන) විට විශේෂ bell chord එකක් වාදනය වෙනවා. */
-function hit(i){if(!ac)return;if(custom){const t=ac.currentTime+.02;bell(t,86,.1,1.6);bell(t+.02,98,.05,1.2);if(i===19)[79,83,86,91].forEach((m,j)=>bell(t+.2+j*.18,m,.1,2.4));return}const t=ac.currentTime+.02;
+function hit(i){if(!ac)return;if(custom){const t=ac.currentTime+.02;bell(t,86,.1,1.6);bell(t+.02,98,.05,1.2);if(i===9)[79,83,86,91].forEach((m,j)=>bell(t+.2+j*.18,m,.1,2.4));return}const t=ac.currentTime+.02;
  for(let k=0;k<6;k++)slap(t+k*.05,.2,2200+k*300);thum(t+.3,90,.7);
  const base=[0,2,4,3,5,7,5,4,2,0,2,4,7,5,9][i%15],ph=[[0,1,2,1],[2,3,4,2],[4,3,2,1,0]][i%3];
  ph.forEach((d,j)=>reed(t+.35+j*.28,SC[Math.min(11,base+d)],.3,.07));
  const b=ac.createOscillator(),g=ac.createGain();b.type='sine';b.frequency.value=NOTE(86);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);b.connect(g).connect(mg);b.start(t);b.stop(t+1.7);
- if(i===19)setTimeout(()=>{for(let k=0;k<30;k++){thum(ac.currentTime+k*.09,90,.5);slap(ac.currentTime+k*.09,.2,2500)}[0,2,4,7].forEach((d,j)=>reed(ac.currentTime+j*.35,SC[d+3],1.8,.09))},1200)}
+ if(i===9)setTimeout(()=>{for(let k=0;k<30;k++){thum(ac.currentTime+k*.09,90,.5);slap(ac.currentTime+k*.09,.2,2500)}[0,2,4,7].forEach((d,j)=>reed(ac.currentTime+j*.35,SC[d+3],1.8,.09))},1200)}
 function burstSound(){if(!ac||custom)return;const t=ac.currentTime;slap(t,.35,900);thum(t,60,.5)}
 /* (අමතර) වෙනත් audio file එකක් page එකට drag & drop කළොත් ඒ file එක ක්ෂණිකව සංගීතය ලෙස වාදනය වෙනවා. */
 addEventListener('dragover',e=>e.preventDefault());
