@@ -45,7 +45,7 @@ h3{font-weight:600;font-size:clamp(13px,min(1.4vw,2.6vh),28px);line-height:1.6;m
 </style></head><body>
 <div id="bgglow"></div><canvas id="fx"></canvas><div id="frameLine"></div>
 <div id="txt">
-  <div id="logoBox"><img id="logo" alt="Connect 2027" src="logo3.png"><img id="shine" alt="" src="logo3.png"></div>
+  <div id="logoBox"><img id="logo" alt="Connect 2027" src="logo2.png"><img id="shine" alt="" src="logo2.png"></div>
   <!-- 👇 අකුරු මෙතනින් වෙනස් කරන්න -->
   <p class="org sh s">Divisional Federation of Youth Clubs - Gampaha</p>
   <h1 class="sh g">CONNECT 2027</h1>
@@ -110,15 +110,16 @@ addEventListener('touchstart',e=>{if(!e.target.closest('#openCtl,#key'))press()}
 
 /* ===== 🎛 Control Window ===== */
 const CTL=`<!DOCTYPE html><meta charset="utf-8"><title>Lamp Control</title><style>
-body{margin:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;background:#000;color:#fff0b8;font-family:Cinzel,Georgia,serif}
-button{width:78%;padding:22px;font:700 20px Cinzel,Georgia,serif;cursor:pointer;border:1px solid #d4af37;background:#000;color:#fff0b8}
-#next{background:linear-gradient(#fff0b8,#d4af37,#9c7618);color:#000}
+body{margin:0;height:100vh;box-sizing:border-box;padding:20px;display:flex;flex-direction:column;align-items:center;gap:16px;background:#000;color:#fff0b8;font-family:Cinzel,Georgia,serif}
+button{width:100%;min-height:0;border-radius:18px;font-weight:700;font-family:Cinzel,Georgia,serif;cursor:pointer;border:2px solid #d4af37;background:#000;color:#fff0b8;touch-action:manipulation}
+#next{flex:3;font-size:9vw;background:linear-gradient(#fff0b8,#d4af37,#9c7618);color:#000}
+#all{flex:1.3;font-size:8vw;margin-top:32px}
 button:disabled{opacity:.35;cursor:default}
 #count{font-size:52px}</style>
 <div id="count"></div><button id="next">Light next lamp</button><button id="all">All</button><small>Space bar = next lamp</small>`;
 $('openCtl').onclick=e=>{
  e.target.blur();
- ctl=window.open('','lampctrl','width=380,height=460');
+ ctl=window.open('','lampctrl','width=600,height=800');
  if(!ctl){e.target.textContent='Allow pop-ups, then click again';return}
  const d=ctl.document;d.open();d.write(CTL);d.close();
  d.getElementById('next').onclick=press;d.getElementById('all').onclick=lightAll;
